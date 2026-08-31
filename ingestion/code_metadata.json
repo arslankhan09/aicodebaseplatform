@@ -1,0 +1,2206 @@
+[
+    {
+        "status": "success",
+        "repository": "ai vision assiant",
+        "file": {
+            "file_name": "audio_to_text.py",
+            "file_path": "audio_to_text.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 2056,
+            "line_count": 73
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "logging",
+                "alias": null,
+                "line": 1
+            },
+            {
+                "type": "import",
+                "module": "os",
+                "alias": null,
+                "line": 2
+            },
+            {
+                "type": "import",
+                "module": "speech_recognition",
+                "alias": "sr",
+                "line": 3
+            },
+            {
+                "type": "from_import",
+                "module": "pydub",
+                "names": [
+                    {
+                        "name": "AudioSegment",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 4
+            },
+            {
+                "type": "from_import",
+                "module": "io",
+                "names": [
+                    {
+                        "name": "BytesIO",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 5
+            },
+            {
+                "type": "from_import",
+                "module": "groq",
+                "names": [
+                    {
+                        "name": "Groq",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 6
+            }
+        ],
+        "classes": [],
+        "functions": [
+            {
+                "name": "record_audio",
+                "type": "function",
+                "class_name": null,
+                "start_line": 14,
+                "end_line": 42,
+                "parameters": [
+                    {
+                        "name": "file_path",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "timeout",
+                        "annotation": null,
+                        "default": "20",
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "phrase_time_limit",
+                        "annotation": null,
+                        "default": "30",
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "sr.Recognizer",
+                        "line": 15,
+                        "end_line": 15
+                    },
+                    {
+                        "name": "sr.Microphone",
+                        "line": 24,
+                        "end_line": 24
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 25,
+                        "end_line": 25
+                    },
+                    {
+                        "name": "recognizer.adjust_for_ambient_noise",
+                        "line": 26,
+                        "end_line": 26
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 27,
+                        "end_line": 27
+                    },
+                    {
+                        "name": "recognizer.listen",
+                        "line": 29,
+                        "end_line": 33
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 34,
+                        "end_line": 34
+                    },
+                    {
+                        "name": "audio_data.get_wav_data",
+                        "line": 36,
+                        "end_line": 36
+                    },
+                    {
+                        "name": "AudioSegment.from_wav",
+                        "line": 37,
+                        "end_line": 37
+                    },
+                    {
+                        "name": "BytesIO",
+                        "line": 37,
+                        "end_line": 37
+                    },
+                    {
+                        "name": "audio_segment.export",
+                        "line": 38,
+                        "end_line": 38
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 39,
+                        "end_line": 39
+                    },
+                    {
+                        "name": "logging.error",
+                        "line": 42,
+                        "end_line": 42
+                    }
+                ]
+            },
+            {
+                "name": "transcribe_with_groq",
+                "type": "function",
+                "class_name": null,
+                "start_line": 50,
+                "end_line": 58,
+                "parameters": [
+                    {
+                        "name": "stt_model",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "audio_filepath",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "GROQ_API_KEY",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "Groq",
+                        "line": 51,
+                        "end_line": 51
+                    },
+                    {
+                        "name": "open",
+                        "line": 52,
+                        "end_line": 52
+                    },
+                    {
+                        "name": "client.audio.transcriptions.create",
+                        "line": 53,
+                        "end_line": 57
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "status": "success",
+        "repository": "ai vision assiant",
+        "file": {
+            "file_name": "encoded_image.py",
+            "file_path": "encoded_image.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 1448,
+            "line_count": 32
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "os",
+                "alias": null,
+                "line": 1
+            },
+            {
+                "type": "from_import",
+                "module": "google",
+                "names": [
+                    {
+                        "name": "genai",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 2
+            },
+            {
+                "type": "import",
+                "module": "PIL.Image",
+                "alias": null,
+                "line": 3
+            },
+            {
+                "type": "from_import",
+                "module": "dotenv",
+                "names": [
+                    {
+                        "name": "load_dotenv",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 4
+            }
+        ],
+        "classes": [],
+        "functions": []
+    },
+    {
+        "status": "success",
+        "repository": "ai vision assiant",
+        "file": {
+            "file_name": "gardio_app.py",
+            "file_path": "gardio_app.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 14478,
+            "line_count": 292
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "os",
+                "alias": null,
+                "line": 1
+            },
+            {
+                "type": "import",
+                "module": "logging",
+                "alias": null,
+                "line": 2
+            },
+            {
+                "type": "import",
+                "module": "tempfile",
+                "alias": null,
+                "line": 3
+            },
+            {
+                "type": "import",
+                "module": "gradio",
+                "alias": "gr",
+                "line": 4
+            },
+            {
+                "type": "from_import",
+                "module": "PIL",
+                "names": [
+                    {
+                        "name": "Image",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 5
+            },
+            {
+                "type": "from_import",
+                "module": "gtts",
+                "names": [
+                    {
+                        "name": "gTTS",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 6
+            },
+            {
+                "type": "from_import",
+                "module": "groq",
+                "names": [
+                    {
+                        "name": "Groq",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 7
+            },
+            {
+                "type": "from_import",
+                "module": "google",
+                "names": [
+                    {
+                        "name": "genai",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 8
+            },
+            {
+                "type": "from_import",
+                "module": "elevenlabs.client",
+                "names": [
+                    {
+                        "name": "ElevenLabs",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 9
+            },
+            {
+                "type": "import",
+                "module": "numpy",
+                "alias": "np",
+                "line": 10
+            },
+            {
+                "type": "from_import",
+                "module": "dotenv",
+                "names": [
+                    {
+                        "name": "load_dotenv",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 11
+            },
+            {
+                "type": "import",
+                "module": "cv2",
+                "alias": null,
+                "line": 12
+            },
+            {
+                "type": "import",
+                "module": "time",
+                "alias": null,
+                "line": 13
+            }
+        ],
+        "classes": [],
+        "functions": [
+            {
+                "name": "process_snapshots_from_gradio",
+                "type": "function",
+                "class_name": null,
+                "start_line": 36,
+                "end_line": 53,
+                "parameters": [
+                    {
+                        "name": "webcam_frame",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "num_frames",
+                        "annotation": null,
+                        "default": "3",
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": "tuple",
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "tempfile.mkdtemp",
+                        "line": 41,
+                        "end_line": 41
+                    },
+                    {
+                        "name": "Image.fromarray",
+                        "line": 44,
+                        "end_line": 44
+                    },
+                    {
+                        "name": "webcam_frame.astype",
+                        "line": 44,
+                        "end_line": 44
+                    },
+                    {
+                        "name": "range",
+                        "line": 46,
+                        "end_line": 46
+                    },
+                    {
+                        "name": "os.path.join",
+                        "line": 47,
+                        "end_line": 47
+                    },
+                    {
+                        "name": "pil_img.save",
+                        "line": 48,
+                        "end_line": 48
+                    },
+                    {
+                        "name": "pil_frames.append",
+                        "line": 49,
+                        "end_line": 49
+                    },
+                    {
+                        "name": "saved_paths.append",
+                        "line": 50,
+                        "end_line": 50
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 51,
+                        "end_line": 51
+                    }
+                ]
+            },
+            {
+                "name": "process_snapshots_auto",
+                "type": "function",
+                "class_name": null,
+                "start_line": 57,
+                "end_line": 76,
+                "parameters": [
+                    {
+                        "name": "num_frames",
+                        "annotation": null,
+                        "default": "3",
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": "tuple",
+                "decorators": [],
+                "docstring": "REPLACES the old process_snapshots(*snapshots).\nNo manual clicking needed — runs automatically.",
+                "calls": [
+                    {
+                        "name": "tempfile.mkdtemp",
+                        "line": 62,
+                        "end_line": 62
+                    },
+                    {
+                        "name": "start_frame_capture",
+                        "line": 63,
+                        "end_line": 63
+                    },
+                    {
+                        "name": "enumerate",
+                        "line": 66,
+                        "end_line": 66
+                    },
+                    {
+                        "name": "os.path.join",
+                        "line": 67,
+                        "end_line": 67
+                    },
+                    {
+                        "name": "pil_img.save",
+                        "line": 68,
+                        "end_line": 68
+                    },
+                    {
+                        "name": "saved_paths.append",
+                        "line": 69,
+                        "end_line": 69
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 70,
+                        "end_line": 70
+                    },
+                    {
+                        "name": "ValueError",
+                        "line": 73,
+                        "end_line": 73
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 75,
+                        "end_line": 75
+                    },
+                    {
+                        "name": "len",
+                        "line": 75,
+                        "end_line": 75
+                    }
+                ]
+            },
+            {
+                "name": "transcribe_audio",
+                "type": "function",
+                "class_name": null,
+                "start_line": 81,
+                "end_line": 90,
+                "parameters": [
+                    {
+                        "name": "audio_path",
+                        "annotation": "str",
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": "str",
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "logging.info",
+                        "line": 84,
+                        "end_line": 84
+                    },
+                    {
+                        "name": "Groq",
+                        "line": 85,
+                        "end_line": 85
+                    },
+                    {
+                        "name": "open",
+                        "line": 86,
+                        "end_line": 86
+                    },
+                    {
+                        "name": "client.audio.transcriptions.create",
+                        "line": 87,
+                        "end_line": 89
+                    }
+                ]
+            },
+            {
+                "name": "analyze_with_gemini",
+                "type": "function",
+                "class_name": null,
+                "start_line": 96,
+                "end_line": 113,
+                "parameters": [
+                    {
+                        "name": "pil_frames",
+                        "annotation": "list",
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "user_text",
+                        "annotation": "str",
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": "str",
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "genai.Client",
+                        "line": 97,
+                        "end_line": 97
+                    },
+                    {
+                        "name": "len",
+                        "line": 100,
+                        "end_line": 100
+                    },
+                    {
+                        "name": "user_text.strip",
+                        "line": 107,
+                        "end_line": 107
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 110,
+                        "end_line": 110
+                    },
+                    {
+                        "name": "len",
+                        "line": 110,
+                        "end_line": 110
+                    },
+                    {
+                        "name": "client.models.generate_content",
+                        "line": 111,
+                        "end_line": 111
+                    },
+                    {
+                        "name": "logging.info",
+                        "line": 112,
+                        "end_line": 112
+                    }
+                ]
+            },
+            {
+                "name": "text_to_speech_gtts",
+                "type": "function",
+                "class_name": null,
+                "start_line": 119,
+                "end_line": 122,
+                "parameters": [
+                    {
+                        "name": "text",
+                        "annotation": "str",
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": "str",
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "tempfile.mktemp",
+                        "line": 120,
+                        "end_line": 120
+                    },
+                    {
+                        "name": "gTTS(text=text, lang='en', slow=False).save",
+                        "line": 121,
+                        "end_line": 121
+                    },
+                    {
+                        "name": "gTTS",
+                        "line": 121,
+                        "end_line": 121
+                    }
+                ]
+            },
+            {
+                "name": "text_to_speech_elevenlabs",
+                "type": "function",
+                "class_name": null,
+                "start_line": 124,
+                "end_line": 134,
+                "parameters": [
+                    {
+                        "name": "text",
+                        "annotation": "str",
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": "str",
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "ElevenLabs",
+                        "line": 125,
+                        "end_line": 125
+                    },
+                    {
+                        "name": "tempfile.mktemp",
+                        "line": 126,
+                        "end_line": 126
+                    },
+                    {
+                        "name": "client.text_to_speech.convert",
+                        "line": 127,
+                        "end_line": 130
+                    },
+                    {
+                        "name": "open",
+                        "line": 131,
+                        "end_line": 131
+                    },
+                    {
+                        "name": "f.write",
+                        "line": 133,
+                        "end_line": 133
+                    }
+                ]
+            },
+            {
+                "name": "run_pipeline",
+                "type": "function",
+                "class_name": null,
+                "start_line": 140,
+                "end_line": 188,
+                "parameters": [
+                    {
+                        "name": "webcam_frame",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "audio_file",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "tts_engine",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "custom_prompt",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "num_frames",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "status_log.append",
+                        "line": 145,
+                        "end_line": 145
+                    },
+                    {
+                        "name": "process_snapshots_from_gradio",
+                        "line": 146,
+                        "end_line": 146
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 158,
+                        "end_line": 158
+                    },
+                    {
+                        "name": "len",
+                        "line": 158,
+                        "end_line": 158
+                    },
+                    {
+                        "name": "custom_prompt.strip",
+                        "line": 161,
+                        "end_line": 161
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 163,
+                        "end_line": 163
+                    },
+                    {
+                        "name": "transcribe_audio",
+                        "line": 164,
+                        "end_line": 164
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 165,
+                        "end_line": 165
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 171,
+                        "end_line": 171
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 174,
+                        "end_line": 174
+                    },
+                    {
+                        "name": "len",
+                        "line": 174,
+                        "end_line": 174
+                    },
+                    {
+                        "name": "analyze_with_gemini",
+                        "line": 175,
+                        "end_line": 175
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 176,
+                        "end_line": 176
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 179,
+                        "end_line": 179
+                    },
+                    {
+                        "name": "text_to_speech_elevenlabs",
+                        "line": 180,
+                        "end_line": 180
+                    },
+                    {
+                        "name": "text_to_speech_gtts",
+                        "line": 180,
+                        "end_line": 180
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 181,
+                        "end_line": 181
+                    },
+                    {
+                        "name": "'\\n'.join",
+                        "line": 183,
+                        "end_line": 183
+                    },
+                    {
+                        "name": "status_log.append",
+                        "line": 186,
+                        "end_line": 186
+                    },
+                    {
+                        "name": "str",
+                        "line": 186,
+                        "end_line": 186
+                    },
+                    {
+                        "name": "logging.error",
+                        "line": 187,
+                        "end_line": 187
+                    },
+                    {
+                        "name": "'\\n'.join",
+                        "line": 188,
+                        "end_line": 188
+                    },
+                    {
+                        "name": "str",
+                        "line": 188,
+                        "end_line": 188
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "status": "success",
+        "repository": "ai vision assiant",
+        "file": {
+            "file_name": "open_camera.py",
+            "file_path": "open_camera.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 520,
+            "line_count": 26
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "cv2",
+                "alias": null,
+                "line": 1
+            }
+        ],
+        "classes": [],
+        "functions": []
+    },
+    {
+        "status": "success",
+        "repository": "ai vision assiant",
+        "file": {
+            "file_name": "open_videofile.py",
+            "file_path": "open_videofile.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 493,
+            "line_count": 24
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "cv2",
+                "alias": null,
+                "line": 1
+            }
+        ],
+        "classes": [],
+        "functions": []
+    },
+    {
+        "status": "success",
+        "repository": "ai vision assiant",
+        "file": {
+            "file_name": "text_to_speech.py",
+            "file_path": "text_to_speech.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 2094,
+            "line_count": 78
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "os",
+                "alias": null,
+                "line": 1
+            },
+            {
+                "type": "import",
+                "module": "subprocess",
+                "alias": null,
+                "line": 2
+            },
+            {
+                "type": "import",
+                "module": "platform",
+                "alias": null,
+                "line": 3
+            },
+            {
+                "type": "from_import",
+                "module": "gtts",
+                "names": [
+                    {
+                        "name": "gTTS",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 4
+            },
+            {
+                "type": "import",
+                "module": "elevenlabs",
+                "alias": null,
+                "line": 5
+            },
+            {
+                "type": "from_import",
+                "module": "elevenlabs.client",
+                "names": [
+                    {
+                        "name": "ElevenLabs",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 6
+            },
+            {
+                "type": "from_import",
+                "module": "dotenv",
+                "names": [
+                    {
+                        "name": "load_dotenv",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 7
+            }
+        ],
+        "classes": [],
+        "functions": [
+            {
+                "name": "text_to_speech_with_gtts",
+                "type": "function",
+                "class_name": null,
+                "start_line": 14,
+                "end_line": 23,
+                "parameters": [
+                    {
+                        "name": "input_text",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "output_filepath",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "gTTS",
+                        "line": 16,
+                        "end_line": 20
+                    },
+                    {
+                        "name": "audioobj.save",
+                        "line": 21,
+                        "end_line": 21
+                    },
+                    {
+                        "name": "print",
+                        "line": 22,
+                        "end_line": 22
+                    },
+                    {
+                        "name": "play_audio",
+                        "line": 23,
+                        "end_line": 23
+                    }
+                ]
+            },
+            {
+                "name": "text_to_speech_with_elevenlabs",
+                "type": "function",
+                "class_name": null,
+                "start_line": 25,
+                "end_line": 43,
+                "parameters": [
+                    {
+                        "name": "input_text",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "output_filepath",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "api_key",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "ElevenLabs",
+                        "line": 26,
+                        "end_line": 26
+                    },
+                    {
+                        "name": "client.text_to_speech.convert",
+                        "line": 28,
+                        "end_line": 33
+                    },
+                    {
+                        "name": "open",
+                        "line": 36,
+                        "end_line": 36
+                    },
+                    {
+                        "name": "f.write",
+                        "line": 38,
+                        "end_line": 38
+                    },
+                    {
+                        "name": "print",
+                        "line": 40,
+                        "end_line": 40
+                    },
+                    {
+                        "name": "play_audio",
+                        "line": 43,
+                        "end_line": 43
+                    }
+                ]
+            },
+            {
+                "name": "play_audio",
+                "type": "function",
+                "class_name": null,
+                "start_line": 45,
+                "end_line": 62,
+                "parameters": [
+                    {
+                        "name": "output_filepath",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "platform.system",
+                        "line": 46,
+                        "end_line": 46
+                    },
+                    {
+                        "name": "subprocess.run",
+                        "line": 49,
+                        "end_line": 54
+                    },
+                    {
+                        "name": "subprocess.run",
+                        "line": 56,
+                        "end_line": 56
+                    },
+                    {
+                        "name": "subprocess.run",
+                        "line": 58,
+                        "end_line": 58
+                    },
+                    {
+                        "name": "OSError",
+                        "line": 60,
+                        "end_line": 60
+                    },
+                    {
+                        "name": "print",
+                        "line": 62,
+                        "end_line": 62
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "status": "success",
+        "repository": "ai vision assiant",
+        "file": {
+            "file_name": "video_frame.py",
+            "file_path": "video_frame.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 904,
+            "line_count": 37
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "cv2",
+                "alias": null,
+                "line": 1
+            },
+            {
+                "type": "import",
+                "module": "os",
+                "alias": null,
+                "line": 2
+            }
+        ],
+        "classes": [],
+        "functions": []
+    },
+    {
+        "status": "success",
+        "repository": "EEG signal",
+        "file": {
+            "file_name": "test.py",
+            "file_path": "test.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 1468,
+            "line_count": 37
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "os",
+                "alias": null,
+                "line": 1
+            },
+            {
+                "type": "import",
+                "module": "shutil",
+                "alias": null,
+                "line": 2
+            }
+        ],
+        "classes": [],
+        "functions": [
+            {
+                "name": "main",
+                "type": "function",
+                "class_name": null,
+                "start_line": 4,
+                "end_line": 34,
+                "parameters": [],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "os.path.join",
+                        "line": 7,
+                        "end_line": 7
+                    },
+                    {
+                        "name": "os.path.join",
+                        "line": 11,
+                        "end_line": 11
+                    },
+                    {
+                        "name": "os.path.join",
+                        "line": 12,
+                        "end_line": 12
+                    },
+                    {
+                        "name": "os.path.join",
+                        "line": 13,
+                        "end_line": 13
+                    },
+                    {
+                        "name": "print",
+                        "line": 16,
+                        "end_line": 16
+                    },
+                    {
+                        "name": "os.makedirs",
+                        "line": 18,
+                        "end_line": 18
+                    },
+                    {
+                        "name": "sources.items",
+                        "line": 20,
+                        "end_line": 20
+                    },
+                    {
+                        "name": "os.path.exists",
+                        "line": 21,
+                        "end_line": 21
+                    },
+                    {
+                        "name": "os.path.join",
+                        "line": 22,
+                        "end_line": 22
+                    },
+                    {
+                        "name": "print",
+                        "line": 23,
+                        "end_line": 23
+                    },
+                    {
+                        "name": "shutil.copytree",
+                        "line": 27,
+                        "end_line": 27
+                    },
+                    {
+                        "name": "print",
+                        "line": 28,
+                        "end_line": 28
+                    },
+                    {
+                        "name": "print",
+                        "line": 30,
+                        "end_line": 30
+                    },
+                    {
+                        "name": "print",
+                        "line": 32,
+                        "end_line": 32
+                    },
+                    {
+                        "name": "print",
+                        "line": 34,
+                        "end_line": 34
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "status": "success",
+        "repository": "pakistan law bot",
+        "file": {
+            "file_name": "app.py",
+            "file_path": "app.py",
+            "extension": ".py",
+            "language": "python",
+            "file_size": 15578,
+            "line_count": 428
+        },
+        "imports": [
+            {
+                "type": "import",
+                "module": "streamlit",
+                "alias": "st",
+                "line": 1
+            },
+            {
+                "type": "import",
+                "module": "os",
+                "alias": null,
+                "line": 2
+            },
+            {
+                "type": "import",
+                "module": "tempfile",
+                "alias": null,
+                "line": 3
+            },
+            {
+                "type": "import",
+                "module": "uuid",
+                "alias": null,
+                "line": 4
+            },
+            {
+                "type": "from_import",
+                "module": "langchain_groq",
+                "names": [
+                    {
+                        "name": "ChatGroq",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 5
+            },
+            {
+                "type": "from_import",
+                "module": "langchain.prompts",
+                "names": [
+                    {
+                        "name": "ChatPromptTemplate",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 6
+            },
+            {
+                "type": "from_import",
+                "module": "langchain.schema",
+                "names": [
+                    {
+                        "name": "HumanMessage",
+                        "alias": null
+                    },
+                    {
+                        "name": "AIMessage",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 7
+            },
+            {
+                "type": "from_import",
+                "module": "langchain_community.embeddings",
+                "names": [
+                    {
+                        "name": "HuggingFaceEmbeddings",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 8
+            },
+            {
+                "type": "from_import",
+                "module": "langchain_community.document_loaders",
+                "names": [
+                    {
+                        "name": "PyPDFLoader",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 9
+            },
+            {
+                "type": "from_import",
+                "module": "langchain.text_splitter",
+                "names": [
+                    {
+                        "name": "RecursiveCharacterTextSplitter",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 10
+            },
+            {
+                "type": "from_import",
+                "module": "langchain_community.vectorstores",
+                "names": [
+                    {
+                        "name": "Chroma",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 11
+            },
+            {
+                "type": "from_import",
+                "module": "langchain.chains",
+                "names": [
+                    {
+                        "name": "RetrievalQA",
+                        "alias": null
+                    }
+                ],
+                "level": 0,
+                "line": 12
+            },
+            {
+                "type": "import",
+                "module": "re",
+                "alias": null,
+                "line": 13
+            }
+        ],
+        "classes": [],
+        "functions": [
+            {
+                "name": "inject_custom_css",
+                "type": "function",
+                "class_name": null,
+                "start_line": 16,
+                "end_line": 131,
+                "parameters": [],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "st.markdown",
+                        "line": 17,
+                        "end_line": 131
+                    }
+                ]
+            },
+            {
+                "name": "setup_embeddings",
+                "type": "function",
+                "class_name": null,
+                "start_line": 166,
+                "end_line": 168,
+                "parameters": [],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Sets up embeddings model",
+                "calls": [
+                    {
+                        "name": "HuggingFaceEmbeddings",
+                        "line": 168,
+                        "end_line": 168
+                    }
+                ]
+            },
+            {
+                "name": "setup_llm",
+                "type": "function",
+                "class_name": null,
+                "start_line": 170,
+                "end_line": 178,
+                "parameters": [],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Setup the language model",
+                "calls": [
+                    {
+                        "name": "ChatGroq",
+                        "line": 173,
+                        "end_line": 177
+                    }
+                ]
+            },
+            {
+                "name": "check_default_db_exists",
+                "type": "function",
+                "class_name": null,
+                "start_line": 180,
+                "end_line": 182,
+                "parameters": [],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Check if the default document database already exists",
+                "calls": [
+                    {
+                        "name": "os.path.exists",
+                        "line": 182,
+                        "end_line": 182
+                    },
+                    {
+                        "name": "os.path.join",
+                        "line": 182,
+                        "end_line": 182
+                    }
+                ]
+            },
+            {
+                "name": "load_existing_vectordb",
+                "type": "function",
+                "class_name": null,
+                "start_line": 184,
+                "end_line": 195,
+                "parameters": [
+                    {
+                        "name": "collection_name",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Load an existing vector database from disk",
+                "calls": [
+                    {
+                        "name": "setup_embeddings",
+                        "line": 186,
+                        "end_line": 186
+                    },
+                    {
+                        "name": "Chroma",
+                        "line": 188,
+                        "end_line": 192
+                    },
+                    {
+                        "name": "st.error",
+                        "line": 194,
+                        "end_line": 194
+                    },
+                    {
+                        "name": "str",
+                        "line": 194,
+                        "end_line": 194
+                    }
+                ]
+            },
+            {
+                "name": "process_default_document",
+                "type": "function",
+                "class_name": null,
+                "start_line": 197,
+                "end_line": 240,
+                "parameters": [
+                    {
+                        "name": "force_rebuild",
+                        "annotation": null,
+                        "default": "False",
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Process the default Pakistan laws document",
+                "calls": [
+                    {
+                        "name": "check_default_db_exists",
+                        "line": 199,
+                        "end_line": 199
+                    },
+                    {
+                        "name": "st.info",
+                        "line": 200,
+                        "end_line": 200
+                    },
+                    {
+                        "name": "load_existing_vectordb",
+                        "line": 201,
+                        "end_line": 201
+                    },
+                    {
+                        "name": "setup_qa_chain",
+                        "line": 204,
+                        "end_line": 204
+                    },
+                    {
+                        "name": "os.path.exists",
+                        "line": 208,
+                        "end_line": 208
+                    },
+                    {
+                        "name": "st.error",
+                        "line": 209,
+                        "end_line": 209
+                    },
+                    {
+                        "name": "st.spinner",
+                        "line": 213,
+                        "end_line": 213
+                    },
+                    {
+                        "name": "PyPDFLoader",
+                        "line": 214,
+                        "end_line": 214
+                    },
+                    {
+                        "name": "loader.load",
+                        "line": 215,
+                        "end_line": 215
+                    },
+                    {
+                        "name": "RecursiveCharacterTextSplitter",
+                        "line": 220,
+                        "end_line": 223
+                    },
+                    {
+                        "name": "text_splitter.split_documents",
+                        "line": 224,
+                        "end_line": 224
+                    },
+                    {
+                        "name": "Chroma.from_documents",
+                        "line": 226,
+                        "end_line": 231
+                    },
+                    {
+                        "name": "setup_embeddings",
+                        "line": 228,
+                        "end_line": 228
+                    },
+                    {
+                        "name": "db.persist",
+                        "line": 233,
+                        "end_line": 233
+                    },
+                    {
+                        "name": "setup_qa_chain",
+                        "line": 235,
+                        "end_line": 235
+                    },
+                    {
+                        "name": "st.error",
+                        "line": 239,
+                        "end_line": 239
+                    },
+                    {
+                        "name": "str",
+                        "line": 239,
+                        "end_line": 239
+                    }
+                ]
+            },
+            {
+                "name": "process_custom_documents",
+                "type": "function",
+                "class_name": null,
+                "start_line": 242,
+                "end_line": 296,
+                "parameters": [
+                    {
+                        "name": "uploaded_files",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Process user-uploaded PDF documents",
+                "calls": [
+                    {
+                        "name": "setup_embeddings",
+                        "line": 244,
+                        "end_line": 244
+                    },
+                    {
+                        "name": "tempfile.NamedTemporaryFile",
+                        "line": 249,
+                        "end_line": 249
+                    },
+                    {
+                        "name": "tmp_file.write",
+                        "line": 250,
+                        "end_line": 250
+                    },
+                    {
+                        "name": "uploaded_file.getvalue",
+                        "line": 250,
+                        "end_line": 250
+                    },
+                    {
+                        "name": "PyPDFLoader",
+                        "line": 254,
+                        "end_line": 254
+                    },
+                    {
+                        "name": "loader.load",
+                        "line": 255,
+                        "end_line": 255
+                    },
+                    {
+                        "name": "documents.extend",
+                        "line": 260,
+                        "end_line": 260
+                    },
+                    {
+                        "name": "os.unlink",
+                        "line": 261,
+                        "end_line": 261
+                    },
+                    {
+                        "name": "st.error",
+                        "line": 263,
+                        "end_line": 263
+                    },
+                    {
+                        "name": "str",
+                        "line": 263,
+                        "end_line": 263
+                    },
+                    {
+                        "name": "RecursiveCharacterTextSplitter",
+                        "line": 266,
+                        "end_line": 269
+                    },
+                    {
+                        "name": "text_splitter.split_documents",
+                        "line": 270,
+                        "end_line": 270
+                    },
+                    {
+                        "name": "st.spinner",
+                        "line": 272,
+                        "end_line": 272
+                    },
+                    {
+                        "name": "Chroma(persist_directory=CHROMA_PERSIST_DIR, embedding_function=embeddings, collection_name=collection_name).get",
+                        "line": 273,
+                        "end_line": 277
+                    },
+                    {
+                        "name": "Chroma",
+                        "line": 273,
+                        "end_line": 277
+                    },
+                    {
+                        "name": "Chroma(persist_directory=CHROMA_PERSIST_DIR, embedding_function=embeddings, collection_name=collection_name).delete_collection",
+                        "line": 278,
+                        "end_line": 282
+                    },
+                    {
+                        "name": "Chroma",
+                        "line": 278,
+                        "end_line": 282
+                    },
+                    {
+                        "name": "Chroma.from_documents",
+                        "line": 284,
+                        "end_line": 289
+                    },
+                    {
+                        "name": "db.persist",
+                        "line": 291,
+                        "end_line": 291
+                    },
+                    {
+                        "name": "setup_qa_chain",
+                        "line": 293,
+                        "end_line": 293
+                    }
+                ]
+            },
+            {
+                "name": "setup_qa_chain",
+                "type": "function",
+                "class_name": null,
+                "start_line": 298,
+                "end_line": 316,
+                "parameters": [],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Set up the QA chain with the RAG system",
+                "calls": [
+                    {
+                        "name": "RetrievalQA.from_chain_type",
+                        "line": 310,
+                        "end_line": 316
+                    },
+                    {
+                        "name": "setup_llm",
+                        "line": 311,
+                        "end_line": 311
+                    },
+                    {
+                        "name": "st.session_state.vectordb.as_retriever",
+                        "line": 313,
+                        "end_line": 313
+                    },
+                    {
+                        "name": "ChatPromptTemplate.from_template",
+                        "line": 314,
+                        "end_line": 314
+                    }
+                ]
+            },
+            {
+                "name": "generate_similar_questions",
+                "type": "function",
+                "class_name": null,
+                "start_line": 318,
+                "end_line": 333,
+                "parameters": [
+                    {
+                        "name": "question",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    },
+                    {
+                        "name": "docs",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Generate similar questions based on retrieved documents",
+                "calls": [
+                    {
+                        "name": "setup_llm",
+                        "line": 320,
+                        "end_line": 320
+                    },
+                    {
+                        "name": "'\\n'.join",
+                        "line": 321,
+                        "end_line": 321
+                    },
+                    {
+                        "name": "llm.invoke",
+                        "line": 329,
+                        "end_line": 329
+                    },
+                    {
+                        "name": "re.findall",
+                        "line": 330,
+                        "end_line": 330
+                    },
+                    {
+                        "name": "q.strip",
+                        "line": 331,
+                        "end_line": 331
+                    }
+                ]
+            },
+            {
+                "name": "get_answer",
+                "type": "function",
+                "class_name": null,
+                "start_line": 335,
+                "end_line": 357,
+                "parameters": [
+                    {
+                        "name": "question",
+                        "annotation": null,
+                        "default": null,
+                        "kind": "positional_or_keyword"
+                    }
+                ],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": "Get answer from QA chain",
+                "calls": [
+                    {
+                        "name": "st.spinner",
+                        "line": 338,
+                        "end_line": 338
+                    },
+                    {
+                        "name": "process_default_document",
+                        "line": 339,
+                        "end_line": 339
+                    },
+                    {
+                        "name": "st.session_state.qa_chain",
+                        "line": 342,
+                        "end_line": 342
+                    },
+                    {
+                        "name": "set",
+                        "line": 344,
+                        "end_line": 344
+                    },
+                    {
+                        "name": "result.get",
+                        "line": 346,
+                        "end_line": 346
+                    },
+                    {
+                        "name": "sources.add",
+                        "line": 348,
+                        "end_line": 348
+                    },
+                    {
+                        "name": "', '.join",
+                        "line": 351,
+                        "end_line": 351
+                    },
+                    {
+                        "name": "generate_similar_questions",
+                        "line": 353,
+                        "end_line": 355
+                    },
+                    {
+                        "name": "result.get",
+                        "line": 354,
+                        "end_line": 354
+                    }
+                ]
+            },
+            {
+                "name": "main",
+                "type": "function",
+                "class_name": null,
+                "start_line": 359,
+                "end_line": 425,
+                "parameters": [],
+                "return_annotation": null,
+                "decorators": [],
+                "docstring": null,
+                "calls": [
+                    {
+                        "name": "inject_custom_css",
+                        "line": 360,
+                        "end_line": 360
+                    },
+                    {
+                        "name": "st.title",
+                        "line": 361,
+                        "end_line": 361
+                    },
+                    {
+                        "name": "st.subheader",
+                        "line": 364,
+                        "end_line": 364
+                    },
+                    {
+                        "name": "st.subheader",
+                        "line": 366,
+                        "end_line": 366
+                    },
+                    {
+                        "name": "st.header",
+                        "line": 369,
+                        "end_line": 369
+                    },
+                    {
+                        "name": "st.button",
+                        "line": 372,
+                        "end_line": 372
+                    },
+                    {
+                        "name": "st.spinner",
+                        "line": 373,
+                        "end_line": 373
+                    },
+                    {
+                        "name": "process_default_document",
+                        "line": 374,
+                        "end_line": 374
+                    },
+                    {
+                        "name": "st.session_state.messages.append",
+                        "line": 375,
+                        "end_line": 375
+                    },
+                    {
+                        "name": "AIMessage",
+                        "line": 375,
+                        "end_line": 375
+                    },
+                    {
+                        "name": "st.rerun",
+                        "line": 376,
+                        "end_line": 376
+                    },
+                    {
+                        "name": "st.button",
+                        "line": 379,
+                        "end_line": 379
+                    },
+                    {
+                        "name": "st.spinner",
+                        "line": 380,
+                        "end_line": 380
+                    },
+                    {
+                        "name": "process_default_document",
+                        "line": 381,
+                        "end_line": 381
+                    },
+                    {
+                        "name": "st.rerun",
+                        "line": 382,
+                        "end_line": 382
+                    },
+                    {
+                        "name": "st.header",
+                        "line": 384,
+                        "end_line": 384
+                    },
+                    {
+                        "name": "st.file_uploader",
+                        "line": 385,
+                        "end_line": 386
+                    },
+                    {
+                        "name": "st.button",
+                        "line": 388,
+                        "end_line": 388
+                    },
+                    {
+                        "name": "st.spinner",
+                        "line": 389,
+                        "end_line": 389
+                    },
+                    {
+                        "name": "process_custom_documents",
+                        "line": 390,
+                        "end_line": 390
+                    },
+                    {
+                        "name": "st.session_state.messages.append",
+                        "line": 391,
+                        "end_line": 391
+                    },
+                    {
+                        "name": "AIMessage",
+                        "line": 391,
+                        "end_line": 391
+                    },
+                    {
+                        "name": "st.rerun",
+                        "line": 392,
+                        "end_line": 392
+                    },
+                    {
+                        "name": "isinstance",
+                        "line": 395,
+                        "end_line": 395
+                    },
+                    {
+                        "name": "st.chat_message",
+                        "line": 396,
+                        "end_line": 396
+                    },
+                    {
+                        "name": "st.write",
+                        "line": 397,
+                        "end_line": 397
+                    },
+                    {
+                        "name": "st.chat_message",
+                        "line": 399,
+                        "end_line": 399
+                    },
+                    {
+                        "name": "st.write",
+                        "line": 400,
+                        "end_line": 400
+                    },
+                    {
+                        "name": "st.markdown",
+                        "line": 403,
+                        "end_line": 403
+                    },
+                    {
+                        "name": "st.columns",
+                        "line": 404,
+                        "end_line": 404
+                    },
+                    {
+                        "name": "len",
+                        "line": 404,
+                        "end_line": 404
+                    },
+                    {
+                        "name": "enumerate",
+                        "line": 405,
+                        "end_line": 405
+                    },
+                    {
+                        "name": "cols[i].button",
+                        "line": 406,
+                        "end_line": 406
+                    },
+                    {
+                        "name": "st.session_state.messages.extend",
+                        "line": 407,
+                        "end_line": 410
+                    },
+                    {
+                        "name": "HumanMessage",
+                        "line": 408,
+                        "end_line": 408
+                    },
+                    {
+                        "name": "AIMessage",
+                        "line": 409,
+                        "end_line": 409
+                    },
+                    {
+                        "name": "get_answer",
+                        "line": 409,
+                        "end_line": 409
+                    },
+                    {
+                        "name": "st.rerun",
+                        "line": 411,
+                        "end_line": 411
+                    },
+                    {
+                        "name": "st.chat_input",
+                        "line": 413,
+                        "end_line": 413
+                    },
+                    {
+                        "name": "st.session_state.messages.append",
+                        "line": 414,
+                        "end_line": 414
+                    },
+                    {
+                        "name": "HumanMessage",
+                        "line": 414,
+                        "end_line": 414
+                    },
+                    {
+                        "name": "st.chat_message",
+                        "line": 416,
+                        "end_line": 416
+                    },
+                    {
+                        "name": "st.write",
+                        "line": 417,
+                        "end_line": 417
+                    },
+                    {
+                        "name": "st.chat_message",
+                        "line": 419,
+                        "end_line": 419
+                    },
+                    {
+                        "name": "st.spinner",
+                        "line": 420,
+                        "end_line": 420
+                    },
+                    {
+                        "name": "get_answer",
+                        "line": 421,
+                        "end_line": 421
+                    },
+                    {
+                        "name": "st.write",
+                        "line": 422,
+                        "end_line": 422
+                    },
+                    {
+                        "name": "st.session_state.messages.append",
+                        "line": 424,
+                        "end_line": 424
+                    },
+                    {
+                        "name": "AIMessage",
+                        "line": 424,
+                        "end_line": 424
+                    },
+                    {
+                        "name": "st.rerun",
+                        "line": 425,
+                        "end_line": 425
+                    }
+                ]
+            }
+        ]
+    }
+]

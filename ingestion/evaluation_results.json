@@ -1,0 +1,185 @@
+{
+    "summary": {
+        "total_questions": 5,
+        "average_retrieval_precision": 0.68,
+        "average_retrieval_recall": 1.0,
+        "average_context_similarity": 0.6536,
+        "average_answer_similarity": 0.7727,
+        "average_overall_score": 0.8052,
+        "average_overall_percentage": 80.52
+    },
+    "tests": [
+        {
+            "question": "How is audio converted to text?",
+            "reference_answer": "Audio is recorded and saved as an audio file. The audio file is sent to Groq's Whisper model using the audio transcription API, and the transcription text is returned.",
+            "generated_answer": "The conversion is done with **Groq’s Whisper model**:\n\n1. **Recording** – `record_audio()` ( `audio_to_text.py` lines 1‑38 ) captures microphone input, converts the raw WAV data to an MP3 file (`voice_test.mp3`).\n\n2. **Transcription** – `transcribe_with_groq()` ( `audio_to_text.py` lines 45‑55 ) opens that MP3, creates a `Groq` client (`client = Groq(api_key=GROQ_API_KEY)`), and calls  \n\n   ```python\n   client.audio.transcriptions.create(\n       model=stt_model,          # \"whisper-large-v3\"\n       file=audio_file,\n       language=\"en\"\n   )\n   ```  \n\n   The API returns an object whose `text` attribute contains the recognized speech, which the function returns.\n\n3. In the main pipeline (`gardio_app.py` `run_pipeline`), the helper `transcribe_audio(audio_file)` (not shown but called at line ~115) invokes this Groq transcription step, and the resulting string is used as the user’s text prompt.\n\nSo, audio → MP3 file → Groq Whisper (`whisper‑large‑v3`) API → `transcription.text` → plain‑text string.",
+            "retrieval": {
+                "retrieved_files": [
+                    "audio_to_text.py",
+                    "text_to_speech.py",
+                    "gardio_app.py",
+                    "README.md",
+                    "gardio_app.py"
+                ],
+                "expected_files": [
+                    "audio_to_text.py",
+                    "gardio_app.py"
+                ],
+                "matched_files": [
+                    "audio_to_text.py",
+                    "gardio_app.py"
+                ],
+                "precision": 0.6,
+                "recall": 1.0
+            },
+            "context": {
+                "best_similarity": 0.7148,
+                "average_similarity": 0.5072,
+                "pass": true
+            },
+            "answer": {
+                "semantic_similarity": 0.8312,
+                "pass": true
+            },
+            "overall_score": 0.8469,
+            "overall_percentage": 84.69
+        },
+        {
+            "question": "Which file handles audio transcription?",
+            "reference_answer": "The audio transcription functionality is implemented in audio_to_text.py.",
+            "generated_answer": "The audio transcription logic is implemented in **`audio_to_text.py`**.\n\n- The file defines `transcribe_with_groq(...)` (lines ≈ 45‑55) which opens the recorded audio file and sends it to the Groq API for transcription, returning the resulting text.  \n- It also contains `record_audio(...)` that records microphone input and saves it as an MP3, which is later passed to the transcription function.  \n\nThus, `audio_to_text.py` is the module that handles audio transcription in the codebase.",
+            "retrieval": {
+                "retrieved_files": [
+                    "text_to_speech.py",
+                    "audio_to_text.py",
+                    "gardio_app.py",
+                    "gardio_app.py",
+                    "gardio_app.py"
+                ],
+                "expected_files": [
+                    "audio_to_text.py"
+                ],
+                "matched_files": [
+                    "audio_to_text.py"
+                ],
+                "precision": 0.2,
+                "recall": 1.0
+            },
+            "context": {
+                "best_similarity": 0.5825,
+                "average_similarity": 0.4792,
+                "pass": true
+            },
+            "answer": {
+                "semantic_similarity": 0.8201,
+                "pass": true
+            },
+            "overall_score": 0.8028,
+            "overall_percentage": 80.28
+        },
+        {
+            "question": "Which model is used for speech to text?",
+            "reference_answer": "The project uses a Groq Whisper model for speech-to-text transcription.",
+            "generated_answer": "The speech‑to‑text step uses **Groq’s Whisper model “whisper‑large‑v3.”**  \n\n- In **`audio_to_text.py`**, the variable `stt_model` is set to `\"whisper-large-v3\"` (lines 31‑33).  \n- The function `transcribe_with_groq` creates a Groq client and calls `client.audio.transcriptions.create(..., model=stt_model, ...)` (lines 35‑44), passing that model to the API.  \n\nThus the STT model is `whisper-large-v3` via the Groq API.",
+            "retrieval": {
+                "retrieved_files": [
+                    "README.md",
+                    "gardio_app.py",
+                    "audio_to_text.py",
+                    "gardio_app.py"
+                ],
+                "expected_files": [
+                    "audio_to_text.py",
+                    "README.md",
+                    "gardio_app.py"
+                ],
+                "matched_files": [
+                    "audio_to_text.py",
+                    "README.md",
+                    "gardio_app.py"
+                ],
+                "precision": 1.0,
+                "recall": 1.0
+            },
+            "context": {
+                "best_similarity": 0.6474,
+                "average_similarity": 0.4953,
+                "pass": true
+            },
+            "answer": {
+                "semantic_similarity": 0.7241,
+                "pass": true
+            },
+            "overall_score": 0.7839,
+            "overall_percentage": 78.39
+        },
+        {
+            "question": "How is text converted to speech?",
+            "reference_answer": "The project uses text-to-speech libraries such as gTTS and ElevenLabs to convert text into audio.",
+            "generated_answer": "The pipeline converts the Gemini text response to an audio file in **run_pipeline** (gardio_app.py, lines ≈ 130‑150).  \nIt chooses the TTS engine based on the `tts_engine` argument:\n\n```python\naudio_out = text_to_speech_elevenlabs(ai_response) \\\n            if tts_engine == \"ElevenLabs\" else text_to_speech_gtts(ai_response)\n```\n\n**gTTS (free) – `text_to_speech_gtts` (gardio_app.py, lines 101‑108)**  \n1. Creates a temporary “.mp3” path with `tempfile.mktemp`.  \n2. Instantiates `gTTS(text=text, lang=\"en\", slow=False)`.  \n3. Calls `.save(out)` to write the spoken audio to the temporary file.  \n4. Returns the file path.\n\n**ElevenLabs – `text_to_speech_elevenlabs` (gardio_app.py, lines 110‑119)**  \n1. Builds an `ElevenLabs` client using the `ELEVENLABS_API_KEY`.  \n2. Creates a temporary “.mp3” path.  \n3. Calls `client.text_to_speech.convert(...)` with the text, a voice ID, model ID (`eleven_turbo_v2`), and output format (`mp3_22050_32`).  \n4. Streams the returned audio chunks into the temporary file.  \n5. Returns the file path.\n\nThus, text is turned into speech by either the `gTTS` library (saving a generated MP3) or the ElevenLabs API (streaming MP3 chunks), and the resulting file path is passed back to the UI for playback.",
+            "retrieval": {
+                "retrieved_files": [
+                    "gardio_app.py",
+                    "audio_to_text.py",
+                    "README.md",
+                    "text_to_speech.py",
+                    "gardio_app.py"
+                ],
+                "expected_files": [
+                    "text_to_speech.py",
+                    "gardio_app.py"
+                ],
+                "matched_files": [
+                    "text_to_speech.py",
+                    "gardio_app.py"
+                ],
+                "precision": 0.6,
+                "recall": 1.0
+            },
+            "context": {
+                "best_similarity": 0.5565,
+                "average_similarity": 0.4906,
+                "pass": true
+            },
+            "answer": {
+                "semantic_similarity": 0.712,
+                "pass": true
+            },
+            "overall_score": 0.7518,
+            "overall_percentage": 75.18
+        },
+        {
+            "question": "What does the AI Vision Assistant do?",
+            "reference_answer": "The AI Vision Assistant captures camera snapshots, accepts voice queries, transcribes audio, analyzes visual context, and generates spoken responses.",
+            "generated_answer": "**The AI Vision Assistant is an interactive, multimodal prototype that combines live webcam video, voice input, and large‑language‑vision models to answer user questions in spoken form.**  \n\n- **Workflow (see `gardio_app.py` lines 91‑190):**  \n  1. **Capture frames** – the latest streamed webcam frame is duplicated into a configurable number of snapshots (`process_snapshots_from_gradio`).  \n  2. **Transcribe voice** – if an audio file is provided, `transcribe_audio` converts the recording to text.  \n  3. **Analyze with Gemini Vision** – the snapshots and the user’s text (or a default prompt) are sent to the Gemini model via `analyze_with_gemini`, which returns a plain‑text answer.  \n  4. **Generate speech** – the answer is turned into an MP3 using either gTTS (`text_to_speech_gtts`) or ElevenLabs (`text_to_speech_elevenlabs`).  \n\n- **Key features listed in `README.md` (lines 1‑16):**  \n  * Real‑time voice queries.  \n  * Automatic multi‑frame capture from the webcam.  \n  * Multimodal scene understanding through Gemini 3 Flash.  \n  * High‑quality text‑to‑speech output (ElevenLabs or free gTTS).  \n  * A responsive Gradio web UI that streams the camera, shows status logs, plays the AI’s voice response, and displays the captured frames.  \n\nIn short, the assistant lets a user speak (or type) a question, automatically grabs several webcam snapshots, sends the images plus the query to Gemini Vision for analysis, and then reads the model’s answer back to the user.",
+            "retrieval": {
+                "retrieved_files": [
+                    "README.md",
+                    "gardio_app.py",
+                    "gardio_app.py"
+                ],
+                "expected_files": [
+                    "README.md",
+                    "gardio_app.py"
+                ],
+                "matched_files": [
+                    "README.md",
+                    "gardio_app.py"
+                ],
+                "precision": 1.0,
+                "recall": 1.0
+            },
+            "context": {
+                "best_similarity": 0.7666,
+                "average_similarity": 0.5576,
+                "pass": true
+            },
+            "answer": {
+                "semantic_similarity": 0.7761,
+                "pass": true
+            },
+            "overall_score": 0.8404,
+            "overall_percentage": 84.04
+        }
+    ]
+}
